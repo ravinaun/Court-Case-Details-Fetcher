@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Details</title>
+    <style>
+        table, th, td {
+  border: 1px solid black;
+}
+    </style>
+
+</head>
+<body style="background-color: powderblue">
+    <h2> WELCOME </h2>
+    <!-- <h2>Case Lookup</h2> -->
+    <!-- <form method="POST">
+        {% csrf_token %}
+        <input name="case_type" type ="text" placeholder="Case Type (e.g., WP)" required><br>
+        <input name="case_number"  type="text" placeholder="Case Number" required><br>
+        <input name="filing_year" type="text" placeholder="Filing Year" required><br>
+        <button type="submit">submit</button> 
+    </form> -->
+    
+    <div class="container mt-5">
+        <form class="col-6 mx-auto card p-3 shadow-lg" method="POST" >
+            {% csrf_token %}
+
+            <h2>Case Status</h2>
+            <hr>
+    <!-- ****************************** message box ****************************************************** -->
+            {% if messages %}
+            {{message.tags}}
+            <div class="alert alert-primary" role="alert">
+                {% for message in messages %}
+                {{ message }}
+                {% endfor %}
+            </div>
+            {% endif %}
+    <!--****************************************************************************************  -->
+
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Case Type</label>
+                <input name="case_type" required placeholder="Case Type (e.g., CS, MISC)" type="text" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Case Number</label>
+                <input name="case_number" required placeholder="Case Number (e.g., 232)" type="text" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Filing Year</label>
+                <input name="filing_year" required  placeholder="Filing Year (e.g., 2023)" type="text" class="form-control">
+            </div>
+            
+            <button type="submit" class="btn btn-success">Submit</button>
+
+        </form>
+        
+    </div>
+
+
+    {% if case_info %}
+    <div class="result-box">
+        <h3>Case Details:</h3>
+        <p><strong>Parties:</strong> {{ case_info.parties }}</p>
+        <p><strong>Filing Date:</strong> {{ case_info.filing_date }}</p>
+        <p><strong>Next Hearing:</strong> {{ case_info.next_hearing }}</p>
+        <p><strong>Order Link:</strong> 
+            {% if case_info.latest_order_pdf != "Not available" %}
+                <a href="{{ case_info.latest_order_pdf }}" target="_blank">Download PDF</a>
+            {% else %}
+                Not available
+            {% endif %}
+        </p>
+    </div>
+    {% endif %}
+
+    {% if error %}
+        <p  class="error">⚠️ {{ error }}</p>
+    {% endif %}
+
+    <!-- {% if case_info %}
+        <h3>Parties: {{ case_info.parties }}</h3>
+        <p>Filing Date: {{ case_info.filing_date }}</p>
+        <p>Next Hearing: {{ case_info.next_hearing }}</p>
+        <a href="{{ case_info.latest_order_pdf }}">Download Latest Order</a>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p> -->
+    <!-- {% endif %} -->
+</body>
+</html>
